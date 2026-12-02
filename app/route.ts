@@ -46,7 +46,7 @@ function renderHero(
           ""
       );
       const author = escapeHtml(
-        article.authors?.name || "Urbanstories"
+        article.authors?.name || ""
       );
       const date = escapeHtml(formatDate(article.published_at));
       const href = `/${categorySlug}/${escapeHtml(article.slug)}`;
@@ -393,10 +393,10 @@ function renderCategorySection(
                                                                 <div class="hstack gap-2">
                                                                     <div>
                                                                         <div class="post-author hstack gap-1">
-                                                                            <a href="${featured.authors?.name ? `/author/${escapeHtml(featured.authors.name.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""))}` : "#"}" data-uc-tooltip="${escapeHtml(featured.authors?.name || "Urbanstories")}">
-                                                                                <img src="${escapeHtml(featured.authors?.avatarUrl || "/news5/assets/images/avatars/01.png")}" alt="${escapeHtml(featured.authors?.name || "Urbanstories")}" class="w-24px h-24px rounded-circle">
+                                                                            <a href="${featured.authors?.name ? `/author/${escapeHtml(featured.authors.name.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""))}` : "#"}" data-uc-tooltip="${escapeHtml(featured.authors?.name || "")}">
+                                                                                <img src="${escapeHtml(featured.authors?.avatarUrl || "/news5/assets/images/avatars/01.png")}" alt="${escapeHtml(featured.authors?.name || "")}" class="w-24px h-24px rounded-circle">
                                                                             </a>
-                                                                            <a href="${featured.authors?.name ? `/author/${escapeHtml(featured.authors.name.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""))}` : "#"}" class="text-black dark:text-white text-none fw-bold">${escapeHtml(featured.authors?.name || "Urbanstories")}</a>
+                                                                            <a href="${featured.authors?.name ? `/author/${escapeHtml(featured.authors.name.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""))}` : "#"}" class="text-black dark:text-white text-none fw-bold">${escapeHtml(featured.authors?.name || "")}</a>
                                                                         </div>
                                                                     </div>
                                                                 </div>

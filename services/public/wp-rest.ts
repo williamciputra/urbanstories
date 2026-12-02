@@ -358,7 +358,7 @@ export async function getWpHomepagePostsLight() {
     const perPage = 100;
 
     const firstResponse = await fetch(
-        `${WP_REST_URL}/posts?per_page=${perPage}&page=1&_fields=id,slug,date,title,excerpt,author,featured_media,categories,tags,is_top_story,is_must_read,content,yoast_head_json`,
+        `${WP_REST_URL}/posts?per_page=${perPage}&page=1&_fields=id,slug,date,title,excerpt,author,featured_media,categories,tags,is_top_story,is_must_read,content,yoast_head_json,_links,_embedded&_embed`,
         {
             next: { revalidate: 60 },
         }
@@ -389,7 +389,7 @@ export async function getWpHomepagePostsLight() {
         ) {
             pageRequests.push(
                 fetch(
-                    `${WP_REST_URL}/posts?per_page=${perPage}&page=${page}&_fields=id,slug,date,title,excerpt,author,featured_media,categories,tags,is_top_story,is_must_read,content,yoast_head_json`,
+                    `${WP_REST_URL}/posts?per_page=${perPage}&page=${page}&_fields=id,slug,date,title,excerpt,author,featured_media,categories,tags,is_top_story,is_must_read,content,yoast_head_json,_links,_embedded&_embed`,
                     {
                         next: { revalidate: 60 },
                     }
@@ -416,14 +416,6 @@ export async function getWpHomepagePostsLight() {
         }
     }
 
-    const authorIds = [
-        ...new Set(
-            posts
-                .map((post) => post.author)
-                .filter((id) => id > 0)
-        ),
-    ];
-
     const categoryIds = [
         ...new Set(
             posts.flatMap(
@@ -441,21 +433,10 @@ export async function getWpHomepagePostsLight() {
     ];
 
     const [
-        authors,
         categories,
         tags,
     ] = await Promise.all([
-        getWpLookup<{
-            id: number;
-            name: string;
-            slug: string;
-            description?: string;
-            avatar_urls?: Record<string, string>;
-        }>(
-            "users",
-            authorIds,
-            "id,name,slug,description,avatar_urls"
-        ).catch(() => []),
+
         getWpLookup<{
             id: number;
             parent: number;
@@ -477,13 +458,6 @@ export async function getWpHomepagePostsLight() {
         ),
     ]);
 
-    const authorMap = new Map(
-        authors.map((author) => [
-            author.id,
-            author,
-        ])
-    );
-
     const categoryMap = new Map(
         categories.map((category) => [
             category.id,
@@ -499,8 +473,7 @@ export async function getWpHomepagePostsLight() {
     );
 
     return posts.map((post) => {
-        const author =
-            authorMap.get(post.author);
+        const author = post._embedded?.author?.[0];
 
         const postCategories =
             (post.categories ?? [])
