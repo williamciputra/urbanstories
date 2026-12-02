@@ -358,7 +358,7 @@ export async function getWpHomepagePostsLight() {
     const perPage = 100;
 
     const firstResponse = await fetch(
-        `${WP_REST_URL}/posts?per_page=${perPage}&page=1&_fields=id,slug,date,title,excerpt,author,featured_media,categories,tags,is_top_story,is_must_read,content,yoast_head_json,_links,_embedded&_embed`,
+        `${WP_REST_URL}/posts?per_page=${perPage}&page=1&_fields=id,slug,date,title,excerpt,author,featured_media,categories,tags,is_top_story,is_must_read,content,yoast_head_json,_links,_embedded&_embed=author`,
         {
             next: { revalidate: 60 },
         }
@@ -389,7 +389,7 @@ export async function getWpHomepagePostsLight() {
         ) {
             pageRequests.push(
                 fetch(
-                    `${WP_REST_URL}/posts?per_page=${perPage}&page=${page}&_fields=id,slug,date,title,excerpt,author,featured_media,categories,tags,is_top_story,is_must_read,content,yoast_head_json,_links,_embedded&_embed`,
+                    `${WP_REST_URL}/posts?per_page=${perPage}&page=${page}&_fields=id,slug,date,title,excerpt,author,featured_media,categories,tags,is_top_story,is_must_read,content,yoast_head_json,_links,_embedded&_embed=author`,
                     {
                         next: { revalidate: 60 },
                     }
