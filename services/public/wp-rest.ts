@@ -455,7 +455,7 @@ export async function getWpHomepagePostsLight() {
             "users",
             authorIds,
             "id,name,slug,description,avatar_urls"
-        ),
+        ).catch(() => []),
         getWpLookup<{
             id: number;
             parent: number;
